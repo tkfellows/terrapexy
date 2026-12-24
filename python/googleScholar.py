@@ -1,19 +1,32 @@
 # Script to mirror google scholar webpage to update citations
 # June 4, 2023
+# Updated: Dec 24, 2026
+
 import requests
 from bs4 import BeautifulSoup
+from pathlib import Path
 
-url = 'https://scholar.google.com/citations?user=sbkVZRsAAAAJ'
+url = "https://scholar.google.com/citations?user=sbkVZRsAAAAJ"
 
-headers = {
-    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36',
-    'Accept-Language': 'en-CA,en;q=0.5',
-    'Referer': 'https://scholar.google.com',
-    'DNT': '1',
-}
+response = requests.get(url, timeout=20)
+response.raise_for_status()
 
-gs_html = requests.get(url, headers=headers)
-doc = BeautifulSoup(gs_html.text, "html.parser")
+soup = BeautifulSoup(response.text, "html.parser")
 
-with open('python/googleScholarTable.html', 'w') as f:
-    f.write(str(doc.select("#gsc_rsb_st")))
+table = soup.select_one("#gsc_rsb_st")
+
+if table is None:
+    raise ValueError("Google Scholar table not found")
+
+metrics = table.select("td.gsc_rsb_std")
+
+if len(metrics) != 6:
+    raise ValueError("Unexpected Google Scholar table structure")
+
+if not all(cell.get_text(strip=True).isdigit() for cell in metrics):
+    raise ValueError("Invalid publication metrics")
+
+output = Path("python/googleScholarTable.html")
+output.write_text(str(table), encoding="utf-8")
+
+print("Google Scholar metrics updated successfully")
