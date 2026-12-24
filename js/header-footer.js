@@ -84,14 +84,10 @@ function getNavbarHeader() {
 
     navBarContentList.innerHTML = 
     `
-    <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <li class="nav-item">
+        <a class="nav-link" href="https://terrapexy.com/about-me.html">
             About
         </a>
-        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="http://terrapexy.com/about-me.html">About me</a></li>
-            <li><a class="dropdown-item" href="http://terrapexy.com/documents/Fellows_CV.pdf" download="Fellows_CV.pdf">CV</a></li>
-        </ul>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="http://terrapexy.com/research.html">Research</a>
