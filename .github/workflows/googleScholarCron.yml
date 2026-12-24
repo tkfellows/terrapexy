@@ -3,8 +3,12 @@ name: Run Python Script
 # on: push
 
 on:
+  workflow_dispatch:
   schedule:
-    - cron: '0 9 * * *' # every day 9am
+    - cron: '17 9 * * *'
+
+permissions:
+  contents: write
 
 jobs:
   build:
